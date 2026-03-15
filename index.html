@@ -2,113 +2,33 @@
 <html>
     <head>
         <title>Rock Paper Scissors</title>
-
-        <style>
-            body{
-                background-color: rgb(43, 86, 186);
-                display: flex;
-                flex-direction: column;
-                justify-content: center; /* οριζόντια */
-                align-items: center;    /* κάθετα    */
-                font-family: Arial, Helvetica, sans-serif;
-            }
-            .headline{
-                font-weight: bold;
-                font-size: 40px;
-            }
-            .buttons{
-                margin-top: 20px;
-                margin-bottom: 20px;
-                display: flex;
-                gap: 10px;
-            }
-            .option-button{
-                height: 7em;
-                width: 7em;       
-            }
-        </style>
+        <link rel="stylesheet" href="/styling.css">
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
     </head>
     <body>
         <h1 class="headline">Rock, Paper, Scissors Game</h1>
-        <h2 id="computerId">Computer chose: ... </h2>
-        <h2 id="playerId">You chose: ...</h2>
+        <h2 class="choises" id="computerId">Computer chose: ... </h2>
+        <div id="computerImageContainer"></div>
+
+        <h2 id="playerId" class="choises">You chose: ...</h2>
         <div class="buttons">
-            <button class="option-button" id="rock-button" onclick="rockChosen()">Rock</button>
-            <button class="option-button" id="paper-button" onclick="paperChosen()">Paper</button>
-            <button class="option-button" id="scissors-button" onclick="scissorsChosen()">Scissors</button>
+            <button class="option-button" id="rock-button" onclick="rockChosen()">
+                <img src="img/rock.png" alt="Rock" />
+            </button>
+            <button class="option-button" id="paper-button" onclick="paperChosen()">
+                <img src="img/paper.png" alt="Rock" />
+            </button>
+            <button class="option-button" id="scissors-button" onclick="scissorsChosen()">
+                <img src="img/scissors.png" alt="Rock" />
+            </button>
         </div>
 
-        <h2 id="resultId">Result: ...</h2>
+        <div class="footer">
+            <h2 id="resultId" class="result">Result: ...</h2>
+            <button id="playAgainId" class="play-again-button">Play again</button>
+        </div>
     
-        <script>
-            const computerText = document.getElementById('computerId');
-            const playerText = document.getElementById('playerId');
-            const resultText = document.getElementById('resultId');
-
-            let playersChoise = '';
-            let compChoise = ''; 
-            let playersChoiseMade = false;
-            let result = '';
-
-            //if the number is <1/3 => rock
-            //if the number >1/3 and <2/3 => paper
-            //if the number >2/3 and <3/3 => scissors
-            function computersChoise(){
-                if(playersChoiseMade){
-                    const randomNum = Math.random();        //chooses a number from 0 to 1
-
-                    if(randomNum >= 0 && randomNum <= 1/3) compChoise = 'rock';
-                    else if(randomNum > 1/3 && randomNum <= 2/3) compChoise = 'paper';
-                    else if(randomNum > 2/3 && randomNum <= 3/3) compChoise = 'scissors';   
                     
-                    computerText.textContent = `Computer chose : ${compChoise}`;
-                    playersChoiseMade = false;
-                    finalResult();
-                }
-            }
-
-            function rockChosen(){
-                playersChoise = 'rock';
-                playerText.textContent = `You chose : ${playersChoise}`;
-                playersChoiseMade = true;
-                computersChoise();
-            }
-            function paperChosen(){
-                playersChoise = 'paper';
-                playerText.textContent = `You chose : ${playersChoise}`;
-                playersChoiseMade = true;
-                computersChoise();
-            }
-            function scissorsChosen(){
-                playersChoise = 'scissors';
-                playerText.textContent = `You chose : ${playersChoise}`;
-                playersChoiseMade = true;
-                computersChoise();
-            }
-
-            function finalResult(){
-                if(playersChoise == 'rock'){
-                    if(compChoise == 'scissors') result = 'player';
-                    if(compChoise == 'paper') result = 'computer';
-                    if(compChoise == 'rock') result = 'equal';
-                }else if(playersChoise == 'paper'){
-                    if(compChoise == 'rock') result = 'player';
-                    if(compChoise == 'scissors') result = 'computer';
-                    if(compChoise == 'paper') result = 'equal';
-                }else if(playersChoise == 'scissors'){
-                    if(compChoise == 'paper') result = 'player';
-                    if(compChoise == 'rock') result = 'computer';
-                    if(compChoise == 'scissors') result = 'equal';
-                }
-
-                resultText.textContent = `Result: ${result}`;
-                console.log(result);
-                playersChoise = '';
-                playersChoiseMade = false;
-                result = '';
-            }
-
-            
-        </script>
+        <script src="/script.js"></script>
     </body>
 </html>
